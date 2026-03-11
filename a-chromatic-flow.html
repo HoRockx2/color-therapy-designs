@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 A — Chromatic Flow | 컬러테라피 강사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    color: #2D2D2D;
+    overflow-x: hidden;
+  }
+
+  /* Gradient Background that shifts on scroll */
+  .gradient-bg {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    z-index: -1;
+    background: linear-gradient(135deg, #FFFDF7 0%, #FFE8D6 20%, #FFDDD2 40%, #E8C5E8 60%, #C5D0E8 80%, #D4F0F0 100%);
+    background-size: 400% 400%;
+    animation: gradientShift 20s ease infinite;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 50% 0%; }
+    50% { background-position: 100% 50%; }
+    75% { background-position: 50% 100%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* Navigation */
+  nav {
+    position: fixed; top: 0; width: 100%;
+    padding: 20px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    background: rgba(255,253,247,0.7);
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+  nav .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem; font-weight: 700;
+    background: linear-gradient(135deg, #DE6262, #7B68EE);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  nav ul { list-style: none; display: flex; gap: 30px; }
+  nav ul li a {
+    text-decoration: none; color: #2D2D2D;
+    font-size: 0.95rem; font-weight: 400;
+    transition: color 0.3s;
+  }
+  nav ul li a:hover { color: #7B68EE; }
+
+  /* Sections */
+  section { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 60px; }
+
+  /* Hero */
+  .hero { text-align: center; flex-direction: column; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 4.5rem; font-weight: 700;
+    line-height: 1.2; margin-bottom: 20px;
+    background: linear-gradient(135deg, #FFB88C, #DE6262, #7B68EE, #4FC3F7);
+    background-size: 300% 300%;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    animation: textGradient 6s ease infinite;
+  }
+  @keyframes textGradient {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  .hero p {
+    font-size: 1.3rem; font-weight: 300;
+    color: #555; max-width: 600px; margin: 0 auto 40px;
+    line-height: 1.8;
+  }
+  .scroll-indicator {
+    width: 30px; height: 50px; border: 2px solid #7B68EE;
+    border-radius: 25px; position: relative; margin-top: 20px;
+  }
+  .scroll-indicator::after {
+    content: ''; width: 6px; height: 6px;
+    background: #7B68EE; border-radius: 50%;
+    position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+    animation: scrollDown 2s ease infinite;
+  }
+  @keyframes scrollDown {
+    0% { opacity: 1; top: 8px; }
+    100% { opacity: 0; top: 32px; }
+  }
+
+  /* About */
+  .about { gap: 80px; }
+  .about-img {
+    width: 350px; height: 420px;
+    background: linear-gradient(135deg, #FFB88C, #DE6262);
+    border-radius: 200px 200px 30px 30px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; color: white;
+    box-shadow: 0 20px 60px rgba(222,98,98,0.2);
+  }
+  .about-text { max-width: 500px; }
+  .about-text h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; margin-bottom: 20px;
+    color: #DE6262;
+  }
+  .about-text p { line-height: 2; color: #555; font-weight: 300; }
+  .about-text .tags { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+  .about-text .tag {
+    padding: 8px 18px; border-radius: 25px; font-size: 0.85rem;
+    background: rgba(222,98,98,0.1); color: #DE6262;
+  }
+
+  /* Services */
+  .services { flex-direction: column; text-align: center; }
+  .services h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; margin-bottom: 60px;
+    color: #7B68EE;
+  }
+  .service-cards { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+  .service-card {
+    width: 300px; padding: 50px 30px;
+    background: rgba(255,255,255,0.6);
+    backdrop-filter: blur(10px);
+    border-radius: 24px;
+    border: 1px solid rgba(255,255,255,0.8);
+    transition: transform 0.4s, box-shadow 0.4s;
+  }
+  .service-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+  }
+  .service-card .icon { font-size: 3rem; margin-bottom: 20px; }
+  .service-card h3 { font-size: 1.3rem; margin-bottom: 15px; font-weight: 700; }
+  .service-card p { font-size: 0.95rem; line-height: 1.7; color: #666; font-weight: 300; }
+  .service-card:nth-child(1) { border-top: 3px solid #FFB88C; }
+  .service-card:nth-child(2) { border-top: 3px solid #DE6262; }
+  .service-card:nth-child(3) { border-top: 3px solid #7B68EE; }
+
+  /* Testimonials */
+  .testimonials { flex-direction: column; }
+  .testimonials h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; margin-bottom: 60px;
+    color: #4FC3F7; text-align: center;
+  }
+  .testimonial-list { display: flex; gap: 30px; flex-wrap: wrap; justify-content: center; }
+  .testimonial {
+    max-width: 350px; padding: 40px;
+    background: rgba(255,255,255,0.5);
+    backdrop-filter: blur(10px);
+    border-radius: 20px; position: relative;
+  }
+  .testimonial::before {
+    content: '"'; font-family: 'Playfair Display', serif;
+    font-size: 5rem; color: rgba(79,195,247,0.3);
+    position: absolute; top: 10px; left: 20px;
+  }
+  .testimonial p { font-style: italic; line-height: 1.8; color: #555; margin-bottom: 15px; font-weight: 300; }
+  .testimonial .author { font-weight: 700; color: #4FC3F7; }
+
+  /* Contact */
+  .contact { flex-direction: column; text-align: center; }
+  .contact h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem; margin-bottom: 20px;
+    background: linear-gradient(135deg, #7B68EE, #4FC3F7);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .contact p { color: #666; margin-bottom: 40px; font-weight: 300; }
+  .contact-btn {
+    display: inline-block; padding: 18px 50px;
+    background: linear-gradient(135deg, #7B68EE, #4FC3F7);
+    color: white; text-decoration: none;
+    border-radius: 50px; font-size: 1.1rem; font-weight: 700;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .contact-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(123,104,238,0.3);
+  }
+  .social-links { margin-top: 40px; display: flex; gap: 20px; justify-content: center; }
+  .social-links a {
+    width: 50px; height: 50px; border-radius: 50%;
+    background: rgba(255,255,255,0.6);
+    display: flex; align-items: center; justify-content: center;
+    text-decoration: none; font-size: 1.2rem;
+    transition: background 0.3s;
+  }
+  .social-links a:hover { background: rgba(123,104,238,0.1); }
+
+  /* Footer */
+  footer {
+    text-align: center; padding: 30px;
+    font-size: 0.85rem; color: #999;
+  }
+
+  /* Fade-in animation */
+  .fade-in {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    section { padding: 100px 20px; }
+    .hero h1 { font-size: 2.5rem; }
+    .about { flex-direction: column; text-align: center; gap: 40px; }
+    .about-img { width: 200px; height: 250px; font-size: 3rem; }
+    .service-cards { flex-direction: column; align-items: center; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="gradient-bg"></div>
+
+<nav id="navbar">
+  <div class="logo">Color Healer</div>
+  <ul>
+    <li><a href="#hero">Home</a></li>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#services">프로그램</a></li>
+    <li><a href="#testimonials">후기</a></li>
+    <li><a href="#contact">연락하기</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <h1>색으로 치유하는<br>당신의 이야기</h1>
+  <p>컬러테라피를 통해 내면의 감정을 탐색하고,<br>진정한 나를 발견하는 여정에 함께합니다.</p>
+  <div class="scroll-indicator"></div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-img fade-in">&#9829;</div>
+  <div class="about-text fade-in">
+    <h2>안녕하세요</h2>
+    <p>저는 컬러테라피 전문 강사 홍채영입니다. 10년간 색채 심리학을 연구하며, 컬러가 가진 치유의 힘을 수많은 분들과 나눠왔습니다. 각각의 색에는 고유한 에너지가 있으며, 그 에너지가 우리의 마음과 몸에 미치는 영향을 함께 탐험해 보아요.</p>
+    <div class="tags">
+      <span class="tag">컬러테라피스트</span>
+      <span class="tag">색채심리 전문가</span>
+      <span class="tag">힐링 코치</span>
+      <span class="tag">강연가</span>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="fade-in">프로그램</h2>
+  <div class="service-cards">
+    <div class="service-card fade-in">
+      <div class="icon">&#127912;</div>
+      <h3>1:1 컬러 코칭</h3>
+      <p>개인의 감정 상태와 성향에 맞는 컬러를 찾아 일상에 적용하는 맞춤형 코칭 프로그램입니다.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="icon">&#127891;</div>
+      <h3>그룹 워크숍</h3>
+      <p>팀빌딩, 기업 연수, 소그룹 모임에 적합한 컬러테라피 체험 워크숍을 진행합니다.</p>
+    </div>
+    <div class="service-card fade-in">
+      <div class="icon">&#128218;</div>
+      <h3>컬러테라피 강의</h3>
+      <p>색채 심리학의 기초부터 실전 활용까지, 체계적인 커리큘럼으로 배울 수 있습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="testimonials" id="testimonials">
+  <h2 class="fade-in">참여자 이야기</h2>
+  <div class="testimonial-list">
+    <div class="testimonial fade-in">
+      <p>컬러 코칭을 받은 후 매일 아침 옷을 고르는 것만으로도 하루의 기분이 달라졌어요. 색이 이렇게 큰 힘을 가지고 있는 줄 몰랐습니다.</p>
+      <span class="author">— 김서연, 직장인</span>
+    </div>
+    <div class="testimonial fade-in">
+      <p>팀원들과 함께한 워크숍에서 서로의 색을 통해 이해하게 된 경험이 정말 특별했습니다. 소통이 훨씬 좋아졌어요.</p>
+      <span class="author">— 박진우, 팀장</span>
+    </div>
+    <div class="testimonial fade-in">
+      <p>채영 선생님의 강의는 학문적이면서도 따뜻합니다. 수업이 끝난 후에도 배운 내용을 일상에서 자주 실천하고 있어요.</p>
+      <span class="author">— 이하나, 수강생</span>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="fade-in">함께 시작해볼까요?</h2>
+  <p class="fade-in">컬러테라피에 대해 궁금한 점이 있으시면 편하게 연락주세요.</p>
+  <a href="mailto:hello@colorhealer.com" class="contact-btn fade-in">문의하기</a>
+  <div class="social-links fade-in">
+    <a href="#">&#9993;</a>
+    <a href="#">&#127760;</a>
+    <a href="#">&#128247;</a>
+  </div>
+</section>
+
+<footer>
+  <p>&copy; 2026 Color Healer. All rights reserved.</p>
+</footer>
+
+<script>
+  // Navbar scroll effect
+  window.addEventListener('scroll', () => {
+    document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+  // Fade-in on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>

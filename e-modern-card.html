@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 E — Modern Card | 컬러테라피 강사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'Noto Sans KR', 'Inter', sans-serif; background: #F5F5F7; color: #1A1A2E; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 16px 40px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(245,245,247,0.9); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .logo {
+    font-family: 'Inter', sans-serif; font-weight: 900;
+    font-size: 1.3rem; letter-spacing: -0.5px;
+  }
+  .logo span { color: #7C5CFC; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav a { text-decoration: none; color: #666; font-size: 0.88rem; font-weight: 500; transition: color 0.3s; }
+  nav a:hover { color: #7C5CFC; }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; text-align: center;
+    padding: 120px 20px 80px;
+  }
+  .hero-badge {
+    display: inline-block; padding: 8px 20px;
+    background: linear-gradient(135deg, #7C5CFC20, #FF6B9D20);
+    border-radius: 20px; font-size: 0.85rem; color: #7C5CFC;
+    font-weight: 600; margin-bottom: 24px;
+  }
+  .hero h1 {
+    font-family: 'Inter', sans-serif;
+    font-size: 4rem; font-weight: 900;
+    line-height: 1.15; letter-spacing: -1.5px;
+    margin-bottom: 20px;
+  }
+  .hero h1 .gradient {
+    background: linear-gradient(135deg, #7C5CFC, #FF6B9D);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  }
+  .hero p {
+    font-size: 1.15rem; color: #777; font-weight: 300;
+    max-width: 500px; line-height: 1.8; margin-bottom: 40px;
+  }
+  .hero-cta {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 16px 36px; background: #1A1A2E; color: white;
+    text-decoration: none; border-radius: 12px;
+    font-weight: 600; font-size: 0.95rem;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+  .hero-cta:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(26,26,46,0.2); }
+  .scroll-arrow {
+    margin-top: 60px; font-size: 1.5rem; color: #CCC;
+    animation: bounce 2s ease infinite;
+  }
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(8px); }
+  }
+
+  /* Card system */
+  .cards-section { padding: 40px 40px 100px; max-width: 1200px; margin: 0 auto; }
+
+  .card {
+    background: #FFFFFF; border-radius: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+  }
+  .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  }
+
+  /* About Card */
+  .about-card {
+    display: flex; align-items: center; gap: 50px;
+    padding: 50px; margin-bottom: 24px;
+  }
+  .about-avatar {
+    width: 160px; height: 160px; border-radius: 50%;
+    background: linear-gradient(135deg, #7C5CFC, #FF6B9D);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 4rem; color: white; flex-shrink: 0;
+  }
+  .about-info h2 { font-size: 1.8rem; font-weight: 900; margin-bottom: 6px; letter-spacing: -0.5px; }
+  .about-info .title { color: #7C5CFC; font-weight: 600; font-size: 0.95rem; margin-bottom: 14px; }
+  .about-info p { line-height: 1.9; color: #666; font-weight: 300; font-size: 0.95rem; }
+  .about-stats {
+    display: flex; gap: 30px; margin-top: 20px;
+  }
+  .stat { text-align: center; }
+  .stat .num { font-family: 'Inter', sans-serif; font-size: 1.8rem; font-weight: 900; color: #7C5CFC; }
+  .stat .label { font-size: 0.8rem; color: #999; margin-top: 2px; }
+
+  /* Service Cards Grid */
+  .service-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 24px; margin-bottom: 24px;
+  }
+  .service-card { padding: 40px 30px; text-align: center; }
+  .service-card .icon {
+    width: 64px; height: 64px; border-radius: 16px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem; margin: 0 auto 20px;
+  }
+  .service-card:nth-child(1) .icon { background: #7C5CFC15; }
+  .service-card:nth-child(2) .icon { background: #FF6B9D15; }
+  .service-card:nth-child(3) .icon { background: #4FC3F715; }
+  .service-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 10px; }
+  .service-card p { font-size: 0.88rem; line-height: 1.8; color: #888; font-weight: 300; }
+  .service-card .price {
+    margin-top: 16px; font-family: 'Inter', sans-serif;
+    font-weight: 700; color: #7C5CFC; font-size: 1.1rem;
+  }
+
+  /* Color Infographic Card */
+  .color-card {
+    padding: 50px; margin-bottom: 24px;
+  }
+  .color-card h2 {
+    font-size: 1.6rem; font-weight: 900; margin-bottom: 30px; text-align: center;
+    letter-spacing: -0.5px;
+  }
+  .color-info-grid {
+    display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px;
+  }
+  .color-info-item {
+    text-align: center; padding: 20px 8px;
+    border-radius: 14px; color: white;
+    transition: transform 0.3s;
+  }
+  .color-info-item:hover { transform: scale(1.06); }
+  .color-info-item .dot {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    margin: 0 auto 10px;
+  }
+  .color-info-item .name { font-weight: 700; font-size: 0.85rem; margin-bottom: 4px; }
+  .color-info-item .desc { font-size: 0.72rem; opacity: 0.85; font-weight: 300; }
+
+  /* Review Cards */
+  .review-section { margin-bottom: 24px; }
+  .review-section h2 {
+    font-size: 1.6rem; font-weight: 900; margin-bottom: 24px;
+    padding: 0 10px; letter-spacing: -0.5px;
+  }
+  .review-scroll {
+    display: flex; gap: 20px; overflow-x: auto;
+    padding-bottom: 10px; scroll-snap-type: x mandatory;
+  }
+  .review-scroll::-webkit-scrollbar { height: 4px; }
+  .review-scroll::-webkit-scrollbar-thumb { background: #DDD; border-radius: 2px; }
+  .review-card {
+    min-width: 300px; padding: 30px;
+    scroll-snap-align: start;
+  }
+  .review-card .stars { color: #FFB84D; margin-bottom: 12px; letter-spacing: 2px; }
+  .review-card p { font-size: 0.9rem; line-height: 1.8; color: #666; font-weight: 300; margin-bottom: 16px; }
+  .review-card .reviewer {
+    display: flex; align-items: center; gap: 10px;
+  }
+  .review-card .reviewer-avatar {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: #EEE; display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem;
+  }
+  .review-card .reviewer-name { font-weight: 600; font-size: 0.85rem; }
+  .review-card .reviewer-role { font-size: 0.75rem; color: #AAA; }
+
+  /* CTA Card */
+  .cta-card {
+    padding: 60px; text-align: center;
+    background: linear-gradient(135deg, #7C5CFC, #FF6B9D);
+    color: white;
+  }
+  .cta-card h2 { font-size: 2rem; font-weight: 900; margin-bottom: 12px; letter-spacing: -0.5px; }
+  .cta-card p { font-weight: 300; margin-bottom: 30px; opacity: 0.9; }
+  .cta-card a {
+    display: inline-block; padding: 16px 40px;
+    background: white; color: #7C5CFC;
+    text-decoration: none; border-radius: 12px;
+    font-weight: 700; transition: transform 0.3s;
+  }
+  .cta-card a:hover { transform: translateY(-2px); }
+  .cta-card .contact-row {
+    margin-top: 24px; font-size: 0.9rem; opacity: 0.85;
+  }
+
+  footer {
+    text-align: center; padding: 30px; font-size: 0.8rem; color: #BBB;
+  }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .hero h1 { font-size: 2.4rem; }
+    .about-card { flex-direction: column; text-align: center; padding: 30px; }
+    .about-avatar { width: 100px; height: 100px; font-size: 2.5rem; }
+    .about-stats { justify-content: center; }
+    .service-grid { grid-template-columns: 1fr; }
+    .color-info-grid { grid-template-columns: repeat(4, 1fr); }
+    .cards-section { padding: 20px 16px 60px; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">color<span>.</span>healer</div>
+  <ul>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#services">프로그램</a></li>
+    <li><a href="#colors">컬러 가이드</a></li>
+    <li><a href="#reviews">후기</a></li>
+    <li><a href="#contact">문의</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-badge">&#10024; 컬러테라피 전문 강사</div>
+  <h1>당신의 색을<br><span class="gradient">발견하세요</span></h1>
+  <p>컬러테라피를 통해 감정을 이해하고,<br>일상에 치유의 색을 더하는 여정</p>
+  <a href="#contact" class="hero-cta">상담 신청하기 &rarr;</a>
+  <div class="scroll-arrow">&darr;</div>
+</section>
+
+<div class="cards-section">
+
+  <!-- About Card -->
+  <div class="about-card card fade-in" id="about">
+    <div class="about-avatar">&#9829;</div>
+    <div class="about-info">
+      <h2>홍채영</h2>
+      <div class="title">컬러테라피스트 &middot; 강사 &middot; 코치</div>
+      <p>10년간의 색채 심리학 연구와 실전 상담 경험을 바탕으로, 개인과 조직이 색의 에너지를 활용해 더 건강하고 균형 잡힌 삶을 살 수 있도록 돕고 있습니다.</p>
+      <div class="about-stats">
+        <div class="stat"><div class="num">10+</div><div class="label">경력 (년)</div></div>
+        <div class="stat"><div class="num">1,200+</div><div class="label">상담 건수</div></div>
+        <div class="stat"><div class="num">150+</div><div class="label">강연 횟수</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Service Cards -->
+  <div class="service-grid" id="services">
+    <div class="service-card card fade-in">
+      <div class="icon">&#127912;</div>
+      <h3>1:1 컬러 코칭</h3>
+      <p>개인 맞춤 컬러 진단과 처방으로 일상의 변화를 경험하세요.</p>
+      <div class="price">회당 80,000원~</div>
+    </div>
+    <div class="service-card card fade-in">
+      <div class="icon">&#127891;</div>
+      <h3>그룹 워크숍</h3>
+      <p>팀빌딩, 소모임에 적합한 체험형 컬러테라피 프로그램.</p>
+      <div class="price">인당 50,000원~</div>
+    </div>
+    <div class="service-card card fade-in">
+      <div class="icon">&#128218;</div>
+      <h3>전문가 과정</h3>
+      <p>컬러테라피스트 자격 취득을 위한 16주 집중 교육과정.</p>
+      <div class="price">과정 1,200,000원~</div>
+    </div>
+  </div>
+
+  <!-- Color Card -->
+  <div class="color-card card fade-in" id="colors">
+    <h2>7가지 컬러 에너지</h2>
+    <div class="color-info-grid">
+      <div class="color-info-item" style="background:#E57373"><div class="dot"></div><div class="name">Red</div><div class="desc">열정<br>활력</div></div>
+      <div class="color-info-item" style="background:#FFB74D"><div class="dot"></div><div class="name">Orange</div><div class="desc">기쁨<br>창의</div></div>
+      <div class="color-info-item" style="background:#F0C040"><div class="dot"></div><div class="name">Yellow</div><div class="desc">지성<br>낙관</div></div>
+      <div class="color-info-item" style="background:#81C784"><div class="dot"></div><div class="name">Green</div><div class="desc">균형<br>성장</div></div>
+      <div class="color-info-item" style="background:#64B5F6"><div class="dot"></div><div class="name">Blue</div><div class="desc">평화<br>소통</div></div>
+      <div class="color-info-item" style="background:#7986CB"><div class="dot"></div><div class="name">Indigo</div><div class="desc">직관<br>통찰</div></div>
+      <div class="color-info-item" style="background:#BA68C8"><div class="dot"></div><div class="name">Violet</div><div class="desc">영성<br>변화</div></div>
+    </div>
+  </div>
+
+  <!-- Reviews -->
+  <div class="review-section" id="reviews">
+    <h2 class="fade-in">참여자 후기</h2>
+    <div class="review-scroll">
+      <div class="review-card card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>코칭 후 옷 고르는 게 달라졌어요. 아침마다 내 기분에 맞는 색을 고르는 게 작은 명상이 되었습니다.</p>
+        <div class="reviewer"><div class="reviewer-avatar">S</div><div><div class="reviewer-name">김서연</div><div class="reviewer-role">직장인</div></div></div>
+      </div>
+      <div class="review-card card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>팀 워크숍에서 가장 반응이 좋았던 프로그램이에요. 소통 방식이 확실히 달라졌습니다.</p>
+        <div class="reviewer"><div class="reviewer-avatar">J</div><div><div class="reviewer-name">박진우</div><div class="reviewer-role">팀장</div></div></div>
+      </div>
+      <div class="review-card card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p>전문가 과정을 수료하고 지금은 직접 상담도 하고 있어요. 인생이 바뀐 경험입니다.</p>
+        <div class="reviewer"><div class="reviewer-avatar">H</div><div><div class="reviewer-name">이하나</div><div class="reviewer-role">수료생</div></div></div>
+      </div>
+      <div class="review-card card fade-in">
+        <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9734;</div>
+        <p>색에 대해 이렇게 깊이 있게 배울 수 있는 곳은 드물어요. 체계적이고 따뜻한 강의입니다.</p>
+        <div class="reviewer"><div class="reviewer-avatar">M</div><div><div class="reviewer-name">윤미래</div><div class="reviewer-role">대학생</div></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Card -->
+  <div class="cta-card card fade-in" id="contact">
+    <h2>당신만의 색을 찾아보세요</h2>
+    <p>컬러테라피 상담 및 프로그램 문의를 환영합니다.</p>
+    <a href="mailto:hello@colorhealer.com">문의하기 &rarr;</a>
+    <div class="contact-row">
+      &#9993; hello@colorhealer.com &nbsp;|&nbsp; &#128222; 010-1234-5678 &nbsp;|&nbsp; IG @color.healer
+    </div>
+  </div>
+
+</div>
+
+<footer>&copy; 2026 color.healer All rights reserved.</footer>
+
+<script>
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>

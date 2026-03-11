@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시안 C — Color Spectrum | 컬러테라피 강사</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --theme-bg: #FFFDF7;
+    --theme-accent: #9C88FF;
+    --theme-accent-light: rgba(156,136,255,0.1);
+    --theme-text: #2D2D2D;
+    --theme-desc: "보라색은 직관과 영성의 색입니다. 내면의 지혜를 깨우고 창의적 영감을 불러일으킵니다.";
+    --transition-speed: 0.6s;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans KR', sans-serif;
+    background: var(--theme-bg);
+    color: var(--theme-text);
+    transition: background var(--transition-speed);
+  }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    padding: 18px 40px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,253,247,0.85); backdrop-filter: blur(10px);
+  }
+  .logo { font-family: 'DM Serif Display', serif; font-size: 1.5rem; color: var(--theme-accent); transition: color var(--transition-speed); }
+  nav ul { list-style: none; display: flex; gap: 24px; }
+  nav a { text-decoration: none; color: #555; font-size: 0.9rem; transition: color 0.3s; }
+  nav a:hover { color: var(--theme-accent); }
+
+  /* Color Picker Hero */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center; padding: 120px 20px 60px;
+  }
+  .hero h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 3rem; margin-bottom: 16px; color: #3A3A3A;
+  }
+  .hero .subtitle {
+    font-size: 1.15rem; color: #777; font-weight: 300;
+    margin-bottom: 50px;
+  }
+
+  /* Color Buttons */
+  .color-picker {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    margin-bottom: 40px;
+  }
+  .color-btn {
+    width: 60px; height: 60px; border-radius: 50%;
+    border: 3px solid transparent; cursor: pointer;
+    transition: transform 0.3s, border-color 0.3s, box-shadow 0.3s;
+    position: relative;
+  }
+  .color-btn:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+  }
+  .color-btn.active {
+    border-color: #333;
+    transform: scale(1.2);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+  }
+  .color-btn .tooltip {
+    position: absolute; bottom: -30px; left: 50%; transform: translateX(-50%);
+    font-size: 0.75rem; white-space: nowrap; color: #888;
+    opacity: 0; transition: opacity 0.3s;
+  }
+  .color-btn:hover .tooltip, .color-btn.active .tooltip { opacity: 1; }
+
+  /* Color meaning display */
+  .color-meaning {
+    max-width: 600px; padding: 30px 40px;
+    background: var(--theme-accent-light);
+    border-radius: 16px;
+    transition: background var(--transition-speed);
+    min-height: 100px; display: flex; align-items: center; justify-content: center;
+  }
+  .color-meaning p {
+    font-size: 1.05rem; line-height: 1.9; color: #555;
+    font-weight: 300;
+  }
+
+  /* About */
+  .about {
+    display: flex; align-items: center; gap: 60px;
+    padding: 100px 60px; max-width: 1100px; margin: 0 auto;
+  }
+  .about-visual {
+    width: 280px; height: 280px; border-radius: 50%;
+    background: var(--theme-accent);
+    transition: background var(--transition-speed);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; font-size: 5rem; color: white;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+  }
+  .about-text h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; margin-bottom: 16px;
+    color: var(--theme-accent); transition: color var(--transition-speed);
+  }
+  .about-text p { line-height: 2; color: #666; font-weight: 300; }
+
+  /* Services */
+  .services {
+    padding: 100px 60px; text-align: center;
+  }
+  .services h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; margin-bottom: 50px;
+  }
+  .service-grid { display: flex; gap: 24px; justify-content: center; flex-wrap: wrap; }
+  .service-item {
+    width: 300px; padding: 40px 28px;
+    background: white; border-radius: 16px;
+    border: 2px solid transparent;
+    transition: border-color 0.3s, transform 0.3s;
+  }
+  .service-item:hover {
+    border-color: var(--theme-accent);
+    transform: translateY(-6px);
+  }
+  .service-item .icon {
+    width: 60px; height: 60px; border-radius: 50%;
+    background: var(--theme-accent-light);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin: 0 auto 20px;
+    transition: background var(--transition-speed);
+  }
+  .service-item h3 { font-size: 1.15rem; margin-bottom: 12px; font-weight: 700; }
+  .service-item p { font-size: 0.9rem; line-height: 1.8; color: #777; font-weight: 300; }
+
+  /* Color Guide */
+  .color-guide {
+    padding: 100px 60px; max-width: 900px; margin: 0 auto;
+  }
+  .color-guide h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; margin-bottom: 40px; text-align: center;
+  }
+  .guide-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; }
+  .guide-card {
+    padding: 24px; border-radius: 12px;
+    color: white; text-align: center;
+    transition: transform 0.3s;
+    cursor: default;
+  }
+  .guide-card:hover { transform: scale(1.05); }
+  .guide-card .name { font-weight: 700; font-size: 1.1rem; margin-bottom: 8px; }
+  .guide-card .desc { font-size: 0.85rem; font-weight: 300; line-height: 1.6; opacity: 0.9; }
+
+  /* Contact */
+  .contact {
+    text-align: center; padding: 100px 60px;
+  }
+  .contact h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 2.2rem; margin-bottom: 16px;
+  }
+  .contact p { color: #777; margin-bottom: 30px; font-weight: 300; }
+  .contact-btn {
+    display: inline-block; padding: 16px 44px;
+    background: var(--theme-accent);
+    color: white; text-decoration: none;
+    border-radius: 50px; font-weight: 600;
+    transition: background var(--transition-speed), transform 0.3s;
+  }
+  .contact-btn:hover { transform: translateY(-3px); }
+
+  footer { text-align: center; padding: 30px; color: #bbb; font-size: 0.85rem; }
+
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s, transform 0.6s; }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    .about { flex-direction: column; padding: 60px 20px; text-align: center; }
+    .about-visual { width: 180px; height: 180px; font-size: 3rem; }
+    .hero h1 { font-size: 2rem; }
+    .color-btn { width: 46px; height: 46px; }
+    .services, .color-guide, .contact { padding: 60px 20px; }
+    nav ul { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Color Spectrum</div>
+  <ul>
+    <li><a href="#hero">홈</a></li>
+    <li><a href="#about">소개</a></li>
+    <li><a href="#services">프로그램</a></li>
+    <li><a href="#guide">컬러 가이드</a></li>
+    <li><a href="#contact">연락</a></li>
+  </ul>
+</nav>
+
+<section class="hero" id="hero">
+  <h1>오늘, 당신의 색은 무엇인가요?</h1>
+  <p class="subtitle">마음이 이끄는 색을 선택해 보세요</p>
+
+  <div class="color-picker">
+    <button class="color-btn" style="background:#E57373" data-color="red" data-bg="#FFF5F5" data-accent="#E57373" data-meaning="빨간색은 열정과 활력의 색입니다. 자신감을 높이고 행동력을 불러일으키는 에너지를 가지고 있습니다.">
+      <span class="tooltip">열정</span>
+    </button>
+    <button class="color-btn" style="background:#FFB74D" data-color="orange" data-bg="#FFF8F0" data-accent="#FFB74D" data-meaning="주황색은 기쁨과 창의성의 색입니다. 감정의 균형을 맞추고 사회적 연결감을 강화합니다.">
+      <span class="tooltip">기쁨</span>
+    </button>
+    <button class="color-btn" style="background:#FFF176" data-color="yellow" data-bg="#FFFEF5" data-accent="#F0C040" data-meaning="노란색은 지성과 낙관의 색입니다. 집중력을 높이고 밝은 에너지로 우울감을 해소합니다.">
+      <span class="tooltip">낙관</span>
+    </button>
+    <button class="color-btn" style="background:#81C784" data-color="green" data-bg="#F5FFF5" data-accent="#81C784" data-meaning="초록색은 균형과 성장의 색입니다. 마음의 안정을 가져오고 자연과의 연결감을 회복시킵니다.">
+      <span class="tooltip">균형</span>
+    </button>
+    <button class="color-btn" style="background:#64B5F6" data-color="blue" data-bg="#F5F9FF" data-accent="#64B5F6" data-meaning="파란색은 평화와 소통의 색입니다. 마음을 진정시키고 자기 표현의 능력을 높여줍니다.">
+      <span class="tooltip">평화</span>
+    </button>
+    <button class="color-btn" style="background:#7986CB" data-color="indigo" data-bg="#F5F5FF" data-accent="#7986CB" data-meaning="남색은 통찰과 직관의 색입니다. 깊은 내면의 지혜에 접근하게 하고 명상적 상태를 유도합니다.">
+      <span class="tooltip">통찰</span>
+    </button>
+    <button class="color-btn active" style="background:#BA68C8" data-color="violet" data-bg="#FFF5FF" data-accent="#BA68C8" data-meaning="보라색은 영성과 변화의 색입니다. 내면의 지혜를 깨우고 창의적 영감을 불러일으킵니다.">
+      <span class="tooltip">영성</span>
+    </button>
+  </div>
+
+  <div class="color-meaning">
+    <p id="meaning-text">보라색은 영성과 변화의 색입니다. 내면의 지혜를 깨우고 창의적 영감을 불러일으킵니다.</p>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-visual fade-in">&#10024;</div>
+  <div class="about-text fade-in">
+    <h2>홍채영</h2>
+    <p>컬러테라피 전문 강사이자 코치입니다. 각각의 색이 품고 있는 고유한 에너지를 이해하고, 그것을 삶에 적용하는 방법을 10년간 연구해 왔습니다. 당신이 무의식적으로 끌리는 색에는 지금 당신에게 필요한 메시지가 담겨 있습니다.</p>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <h2 class="fade-in">프로그램</h2>
+  <div class="service-grid">
+    <div class="service-item fade-in">
+      <div class="icon">&#127912;</div>
+      <h3>컬러 리딩 상담</h3>
+      <p>선택한 색을 통해 현재 감정 상태를 분석하고 맞춤 컬러 처방을 받아보세요.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="icon">&#127891;</div>
+      <h3>컬러 힐링 워크숍</h3>
+      <p>그룹으로 진행되는 체험형 프로그램. 색을 통해 나와 타인을 이해합니다.</p>
+    </div>
+    <div class="service-item fade-in">
+      <div class="icon">&#128161;</div>
+      <h3>전문가 양성 과정</h3>
+      <p>컬러테라피스트가 되기 위한 이론과 실습을 겸비한 자격 과정입니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="color-guide" id="guide">
+  <h2 class="fade-in">컬러 심리 가이드</h2>
+  <div class="guide-grid fade-in">
+    <div class="guide-card" style="background:#E57373"><div class="name">Red</div><div class="desc">열정, 활력, 자신감</div></div>
+    <div class="guide-card" style="background:#FFB74D"><div class="name">Orange</div><div class="desc">기쁨, 창의성, 소통</div></div>
+    <div class="guide-card" style="background:#F0C040"><div class="name">Yellow</div><div class="desc">지성, 낙관, 집중</div></div>
+    <div class="guide-card" style="background:#81C784"><div class="name">Green</div><div class="desc">균형, 치유, 성장</div></div>
+    <div class="guide-card" style="background:#64B5F6"><div class="name">Blue</div><div class="desc">평화, 신뢰, 소통</div></div>
+    <div class="guide-card" style="background:#7986CB"><div class="name">Indigo</div><div class="desc">통찰, 직관, 지혜</div></div>
+    <div class="guide-card" style="background:#BA68C8"><div class="name">Violet</div><div class="desc">영성, 변화, 영감</div></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2 class="fade-in">색으로 대화를 시작해볼까요?</h2>
+  <p class="fade-in">컬러테라피 상담 및 강의 문의를 환영합니다.</p>
+  <a href="mailto:hello@colorhealer.com" class="contact-btn fade-in">문의하기</a>
+</section>
+
+<footer>&copy; 2026 Color Spectrum by 홍채영. All rights reserved.</footer>
+
+<script>
+  // Color picker interactivity
+  const btns = document.querySelectorAll('.color-btn');
+  const meaningText = document.getElementById('meaning-text');
+  const root = document.documentElement;
+
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      root.style.setProperty('--theme-bg', btn.dataset.bg);
+      root.style.setProperty('--theme-accent', btn.dataset.accent);
+      root.style.setProperty('--theme-accent-light', btn.dataset.accent + '18');
+      meaningText.textContent = btn.dataset.meaning;
+    });
+  });
+
+  // Fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
